@@ -1,0 +1,10 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	ignorecase = true
+	precomposeunicode = true
+	worktree = ../..
+[remote "origin"]
+	url = https://github.com/Kalcode/pixel-artist-astra.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
