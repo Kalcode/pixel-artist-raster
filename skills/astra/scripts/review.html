@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra · Art review</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f7efd9;--muted:#a5a8bf;--gold:#ffd077;--line:#383a51;--panel:#202234}
+body{margin:auto;padding:0 4vw 40px;max-width:1380px;font:15px/1.5 system-ui,sans-serif;color:var(--paper);background:#151624}
+header,nav,.row,.tools,footer{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header{padding:24px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+b{letter-spacing:.18em;font-size:19px}b span{color:var(--gold)}
+button,select{cursor:pointer;color:var(--paper);font:inherit;border:1px solid var(--line);background:var(--panel);padding:7px 13px;border-radius:7px}
+button:hover,button:focus-visible,select:hover{border-color:var(--gold)}
+button[aria-pressed=true]{color:#171627;background:var(--gold);border-color:var(--gold)}
+nav button,h1{text-transform:capitalize}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,32%);gap:32px;padding-top:30px}
+small,h2,output{font:12px/1.6 ui-monospace,monospace;letter-spacing:.07em;color:var(--muted)}
+h2{text-transform:uppercase;margin:24px 0 10px}
+h1{font-size:32px;margin:0 0 5px}
+p{margin:8px 0;white-space:pre-line}
+#stage{border:1px solid var(--line);display:flex;align-items:center;justify-content:center;min-height:420px;overflow:hidden;padding:20px;border-radius:12px;position:relative}
+canvas{image-rendering:pixelated;max-width:100%;object-fit:contain}
+#native{position:absolute;bottom:12px;left:12px}
+.tools{justify-content:space-between;margin:14px 0}
+#time{flex:1;min-width:80px;accent-color:var(--gold)}
+#slider{width:100%;accent-color:var(--gold)}
+#chips{display:flex;gap:4px;flex-wrap:wrap}
+#chips i{width:26px;height:26px;display:block;border-radius:5px;border:1px solid #ffffff30}
+#history{display:flex;overflow:auto;gap:10px;padding:4px 1px 10px}
+#history button{display:flex;flex-direction:column;align-items:center;font-size:12px;white-space:nowrap;gap:4px}
+#history canvas{height:68px;width:72px;object-fit:contain}
+#layers label{display:block;padding:4px 0;cursor:pointer}
+input{accent-color:var(--gold)}
+#note{color:var(--gold)}
+footer{margin-top:24px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:800px){main{grid-template-columns:100%;gap:8px}#stage{min-height:310px}header{gap:16px}.tools{gap:6px}}
+</style>
+<header><b><span>✦</span> ASTRA</b><nav id="tabs" aria-label="Assets"></nav><small>ART REVIEW</small></header>
+<main>
+<section>
+<div id="stage"><canvas id="art" aria-label="Enlarged sprite"></canvas><canvas id="native" aria-label="Native size"></canvas></div>
+<div class="tools">
+<div class="row"><select id="bg" aria-label="Background"><option value="#303551">Dusk</option><option value="#fff0cf">Cream</option><option value="#10101e">Ink</option><option value="grid">Checker</option></select>
+<select id="zoom" aria-label="Scale"><option>4</option><option>6</option><option selected>8</option><option>12</option><option>16</option></select><small>×</small></div>
+<div class="row"><button id="sil" aria-pressed="false">Silhouette</button><button id="cmp" aria-pressed="false">Compare</button></div>
+</div>
+<div id="wipe" hidden><div class="row">Left <select id="old" aria-label="Earlier revision"></select><small>Drag to compare</small></div>
+<input type="range" id="slider" aria-label="Split position" value="50"></div>
+<div id="playback" class="row"><button id="play">Pause</button><input id="time" type="range" aria-label="Frame" min="0"><output id="clock"></output></div>
+<h2>Revision history</h2><div id="history"></div>
+</section>
+<aside><small id="info"></small><h1 id="title"></h1><p id="brief"></p>
+<h2 id="stageName"></h2><p id="note"></p>
+<h2>Layers</h2><div id="layers"></div>
+<h2>Palette</h2><div id="chips"></div><output id="hex"></output>
+</aside>
+</main>
+<footer>Native size at lower left. Layer and comparison controls affect this preview only.</footer>
+<script>
+const data=%%DATA%%;
+const el=id=>document.getElementById(id);
+const create=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+const on=id=>el(id).getAttribute('aria-pressed')==='true';
+const press=(button,active)=>button.setAttribute('aria-pressed',String(active));
+let project,item,i=0,timer,playing=false;
+function draw(canvas,sprite,index,full=false){
+ const [w,h]=sprite.size;
+ canvas.width=w;canvas.height=h;
+ const ctx=canvas.getContext('2d');
+ const colors=['',...sprite.palette.map(c=>'#'+c)];
+ const layers=sprite.frames[index%sprite.frames.length].layers;
+ for(const [key,rows] of Object.entries(layers)){
+  if(!full && [...el('layers').querySelectorAll('input')].some(box=>box.value===key&&!box.checked))continue;
+  rows.forEach((row,y)=>[...row].forEach((code,x)=>{
+   if(code===".")return;
+   ctx.fillStyle=!full&&on('sil')?(el('bg').value==='#fff0cf'?'#171627':'#fff0cf'):colors[data.keys.indexOf(code)];
+   ctx.fillRect(x,y,1,1)
+  }))
+ }
+}
+function render(){
+ const s=item.art, c=el('art');
+ draw(c,s,i);draw(el('native'),s,i);
+ c.style.width=(s.size[0]*Number(el('zoom').value))+'px';
+ el('stage').style.background=el('bg').value==='grid'?'repeating-conic-gradient(#545774 0% 25%,#454865 0% 50%) 0 0/24px 24px':el('bg').value;
+ if(on('cmp')){
+  const left=document.createElement('canvas');
+  draw(left,project.items[el('old').value].art,i,true);
+  const ctx=c.getContext('2d'),w=Math.round(c.width*el('slider').value/100);
+  ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,w,c.height);
+  ctx.beginPath();ctx.rect(0,0,w,c.height);ctx.clip();ctx.drawImage(left,0,0,c.width,c.height)
+ }
+ el('time').value=i;
+ el('clock').textContent=(i+1)+' / '+s.frames.length+' · '+s.frames[i].ms+' ms'
+}
+function run(active){
+ clearTimeout(timer);playing=active;
+ el('play').textContent=active?'Pause':'Play';
+ render();
+ if(active)timer=setTimeout(()=>{i=(i+1)%item.art.frames.length;run(true)},item.art.frames[i].ms)
+}
+function selectRevision(n){
+ item=project.items[n];i=0;
+ const s=item.art;
+ el('stageName').textContent=item.id+' / '+item.stage+(item.approved?' · Approved':'');
+ el('note').textContent=item.note;
+ el('info').textContent=s.size.join(' × ')+' PX · '+s.frames.length+' FRAME'+(s.frames.length>1?'S':'');
+ el('time').max=s.frames.length-1;
+ el('playback').hidden=s.frames.length===1;
+ el('layers').replaceChildren();
+ for(const key of Object.keys(s.frames[0].layers).reverse()){
+  const label=create('label',''),box=document.createElement('input');
+  box.type='checkbox';box.checked=true;box.value=key;box.onchange=render;
+  label.append(box,' '+key);el('layers').append(label)
+ }
+ el('chips').replaceChildren();el('hex').textContent='';
+ for(const color of s.palette){
+  const chip=create('i','');chip.style.background='#'+color;chip.title='#'+color;
+  chip.onpointerenter=chip.onclick=()=>el('hex').textContent='#'+color.toUpperCase();el('chips').append(chip)
+ }
+ el('old').replaceChildren();
+ project.items.forEach((v,k)=>{
+  press(el('history').children[k],n===k);
+  if(k!==n&&String(v.art.size)===String(s.size)){
+   const option=create('option',v.id+' · '+v.stage);option.value=k;option.selected=v.id===item.parent;el('old').append(option)
+  }
+ });
+ el('cmp').hidden=!el('old').length;
+ press(el('cmp'),false);el('wipe').hidden=true;
+ run(s.frames.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+}
+function selectProject(p){
+ project=data.projects[p];
+ [...el('tabs').children].forEach((b,k)=>press(b,k===p));
+ el('title').textContent=project.title;el('brief').textContent=project.brief.trim();
+ el('history').replaceChildren();
+ project.items.forEach((v,k)=>{
+  const b=create('button',v.id+' · '+v.stage),thumb=document.createElement('canvas');
+  draw(thumb,v.art,0,true);b.prepend(thumb);b.onclick=()=>selectRevision(k);el('history').append(b)
+ });
+ selectRevision(project.items.findIndex(v=>v.id===project.head));
+ el('history').scrollLeft=el('history').scrollWidth
+}
+data.projects.forEach((p,k)=>{const b=create('button',p.title);b.onclick=()=>selectProject(k);el('tabs').append(b)});
+el('play').onclick=()=>run(!playing);
+el('time').oninput=()=>{i=Number(el('time').value);run(false)};
+for(const id of ['bg','zoom','slider','old'])el(id).oninput=render;
+for(const id of ['cmp','sil'])el(id).onclick=()=>{press(el(id),!on(id));el('wipe').hidden=!on('cmp');render()};
+selectProject(0);
+</script>
+</html>

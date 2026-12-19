@@ -1,0 +1,39 @@
+{
+ "name": "Pip",
+ "brief": "A clockwork kettle that brings tea to Wick's harbor. Brass body, little boots, an animated puff of steam. 32 × 32 pixels.",
+ "rounds": [
+  {"pick":0,"options":[
+   {"title":"Dockside courier","note":"A squat brass kettle with little boots. I recommend this silhouette because the spout reads like a nose.","palette":[],"commands":[]},
+   {"title":"Tea balloon","note":"A floating porcelain globe with an umbrella and a tassel.","palette":[],"commands":[]},
+   {"title":"Trackside brewer","note":"A tall urn with a chimney and two tiny red wheels.","palette":[],"commands":[]}
+  ]},
+  {"pick":1,"options":[
+   {"title":"A · Bail handle","note":"The handle arches high above the lid.","palette":["e8cd95"],"commands":["Iron oval 9 4 16 17 1","Iron oval 11 6 12 14 .","Iron oval 7 13 20 14 1","Iron rect 10 26 5 4 1","Iron rect 19 26 5 4 1","Iron line 9 21 3 14 1","Iron line 9 20 3 13 1"]},
+   {"title":"B · Copper belly","note":"A low oval with the handle behind it leaves space above the spout for steam.","palette":["f3ce96"],"commands":["Iron oval 19 12 12 12 1","Iron oval 21 14 8 8 .","Iron rect 10 25 5 5 1","Iron rect 19 25 5 5 1","Pot oval 6 11 20 16 1","Pot rect 9 10 14 3 1","Pot rect 14 7 4 3 1","Pot stamp 1 12 11111/.11111/.111111/..111111/...11111/....1111"]},
+   {"title":"C · Whistle tower","note":"A tall ribbed canister with a horizontal spout.","palette":["f3ce96"],"commands":["Iron oval 15 11 14 13 1","Iron oval 17 13 10 9 .","Iron rect 9 7 13 20 1","Iron rect 12 4 7 4 1","Iron rect 9 27 4 3 1","Iron rect 18 27 4 3 1","Iron rect 3 13 8 5 1"]}
+  ]},
+  {"options":[
+   {"title":"Brass block-in","note":"The dark band at the base keeps the kettle grounded. Two eyes sit low on the copper belly.","palette":["211932","975138","e99442","ffde80","62b8ad"],"commands":["Iron oval 20 13 10 10 2","Iron oval 21 14 8 8 .","Iron rect 11 27 3 2 5","Iron rect 20 27 3 2 5","Pot oval 7 12 18 14 2","Pot oval 7 12 16 12 3","Pot rect 10 11 12 1 4","Pot rect 15 8 2 2 5","Pot stamp 2 13 3333/.3333/..3333/...3333","Face rect 10 16 2 4 1","Face rect 17 16 2 4 1","Face rect 13 20 3 1 1"]}
+  ]},
+  {"options":[
+   {"title":"The first whistle","note":"Teal enamel on the lid and shoes picks up the harbor colors. The steam expands and drifts while the kettle blinks.","palette":["211932","975138","e99442","ffde80","62b8ad","fff6c8","b7def1","315570","34908b","e65341","663341","f9a960"],"commands":[
+    "timing 360 130 160 130 100 360",
+    "Iron stamp 8 26 ...1111......1111/..18991.....18991/.155991....155991/1111111...1111111",
+    "Iron stamp 25 13 22221/..221/...21",
+    "Pot stamp 9 9 ...11111111/..1555999981/.111111111111/4444444444333",
+    "Pot stamp 12 6 ..1111./.165591/.159981/..1111.",
+    "Pot stamp 1 12 11111/144431/.133331/..123331/...12333/....1222",
+    "Pot stamp 8 13 ..44444444/.4644444333/444433333333/433333333333",
+    "Pot line 11 23 20 23 2","Pot line 10 24 21 24 1","Pot line 12 25 20 25 9",
+    "Face dot 10 16 6","Face dot 17 16 6","Face line 9 20 11 20 A","Face line 18 20 20 20 A",
+    "@4 Face rect 10 16 2 4 .","@4 Face rect 17 16 2 4 .","@4 Face line 10 18 12 18 1","@4 Face line 16 18 18 18 1",
+    "@1 Steam stamp 2 9 77/77","@2 Steam stamp 2 6 .77/767/.77/..7","@3 Steam stamp 3 3 .777/7767/.77/..7/.7",
+    "@4 Steam stamp 4 2 ..77/.77/...7/7",
+    "@5 Steam stamp 6 1 .7/7"
+   ]}
+  ]},
+  {"options":[
+    {"title":"Pip","note":"The boot highlights stay still. I simplified the far end of the steam so it fades before the next whistle.","palette":[],"commands":["@5 Steam rect 0 0 10 6 .","@4 Steam dot 4 5 .","@4 Steam dot 5 4 7","Pot dot 9 12 1","Pot dot 8 13 1","Pot dot 8 14 1","Pot dot 21 12 1","Pot dot 22 12 1"]}
+  ]}
+ ]
+}
