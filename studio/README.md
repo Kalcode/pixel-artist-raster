@@ -12,6 +12,20 @@ Use Python 3.10+ and a current signed-in Codex CLI on PATH. The launcher reads t
 
 **Open index.html directly** for a single-file studio. Offline kit and Chat handoff are available. File and server storage are separate. Move work between them with Export → Project backup and Import.
 
+## Inside the editor
+
+These previews use the bundled projects and the editor’s HTML and canvas data. A print renderer drew these views, so spacing and controls may differ slightly in your browser. Select an image to see it at full size.
+
+| Concepts · Compare Pip’s three silhouettes | Layers · Reorder Wick’s arm and save Scuttle |
+| --- | --- |
+| [![Pip’s Copper belly concept selected alongside two other kettle silhouettes](../showcase/studio/concepts.png)](../showcase/studio/concepts.png) | [![Wick with Arm selected below Claw and Save clip available](../showcase/studio/layers.png)](../showcase/studio/layers.png) |
+| **Clips · Switch between three named loops** | **History · Revisit the moon potion’s six revisions** |
+| [![Wick’s Scuttle loop selected beside Idle and Snap](../showcase/studio/clips.png)](../showcase/studio/clips.png) | [![The final 16-pixel moon potion alongside earlier versions](../showcase/studio/history.png)](../showcase/studio/history.png) |
+
+[![Timing view with Pip’s fourth frame selected](../showcase/studio/timing.png)](../showcase/studio/timing.png)
+
+**Timing** lets you adjust the length of each pose. Pip’s fourth frame is selected above.
+
 ## Walk through a project
 
 1. Choose **New sprite**. Select a canvas size and generation mode. Try “A white gull captain with a blink loop” in Offline kit. Try your own subject in Codex.

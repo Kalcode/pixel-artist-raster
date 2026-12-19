@@ -18,6 +18,16 @@ Click the project name in the upper left to switch examples.
 | 48 × 48 · Three loops | 32 × 32 · Six poses | 24 × 24 · Shared palette | 16 × 16 · Shape study |
 | [Tagged Aseprite](showcase/Wick.aseprite) | [Full project](showcase/pip-project.json) | [Layered buoy](showcase/buoy/002/export/sprite.aseprite) | [Layered potion](showcase/moon/006/export/sprite.aseprite) |
 
+## Inside the editor
+
+These previews use the bundled projects and the editor’s HTML and canvas data. A print renderer drew these views, so spacing and controls may differ slightly in your browser. Select an image to see it at full size.
+
+| Concepts · Compare Pip’s three silhouettes | Layers · Reorder Wick’s arm and save Scuttle |
+| --- | --- |
+| [![Pip’s Copper belly concept selected alongside two other kettle silhouettes](showcase/studio/concepts.png)](showcase/studio/concepts.png) | [![Wick with Arm selected below Claw and Save clip available](showcase/studio/layers.png)](showcase/studio/layers.png) |
+| **Clips · Switch between three named loops** | **History · Revisit the moon potion’s six revisions** |
+| [![Wick’s Scuttle loop selected beside Idle and Snap](showcase/studio/clips.png)](showcase/studio/clips.png) | [![The final 16-pixel moon potion alongside earlier versions](showcase/studio/history.png)](showcase/studio/history.png) |
+
 ## Walkthrough · Change Wick’s animation
 
 ### 1. Find a pose
@@ -35,6 +45,10 @@ The bar above the panel shows **Scuttle · Edited**. Choose **Save clip** or pre
 ### 3. Make a new loop
 
 Stop on a pose you like and press **A**. Choose **Float**, compare the three strengths and select eight frames. Pin a layer if you want it to stay still. Adjust the four key poses, fill the in-betweens, then set the timing. Step from the last frame to the first to spot a jump. Save the loop under a new name.
+
+![Pip in the Timing editor with frame four selected in the eight-frame Float animation](showcase/studio/timing.png)
+
+**Timing view.** Pip’s fourth pose lasts 150 ms. **Hold ×2** doubles that pose’s duration. The speed menu changes playback in the editor only.
 
 ### 4. Take it into a game
 
@@ -84,6 +98,8 @@ python3 studio/package.py
 ```
 
 For editor interaction tests, install jsdom 24 with Node.js and run `node tests/clips.cjs`, `node tests/layers.cjs`, `node tests/motion.cjs` and `node tests/studio.cjs`. See [development notes](studio/README.md#development) for details.
+
+To refresh the gallery with browser screenshots, install Python Playwright and its Chromium browser, then run `python3 demo/screenshots.py` after rebuilding. Each capture starts in a fresh browser context with the bundled projects. Run `python3 studio/package.py` to include the new images in the ZIP.
 
 ## License and references
 
