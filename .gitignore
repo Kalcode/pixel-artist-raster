@@ -1,0 +1,10 @@
+__pycache__/
+.DS_Store
+.reference-cache/
+node_modules/
+.env
+.env.*
+art/
+scratch/
+dist/*.bundle
+/Publish Astra.command

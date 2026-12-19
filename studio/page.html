@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Astra • Pixel art studio</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="31" height="31" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c1a4ff" d="M7 0h2v4h2v1h1v2h4v2h-4v2h-1v1H9v4H7v-4H5v-1H4V9H0V7h4V5h1V4h2z"/><path fill="#fff2d5" d="M7 5h2v2h2v2H9v2H7V9H5V7h2zM13 1h2v2h-2zM1 12h2v2H1z"/></svg>Astra</div>
+<span class="divider"></span>
+<button id="project" class="plain"></button>
+<button id="new" title="New sprite (N)"><i data-icon="plus"></i><span>New sprite</span></button>
+<span class="spacer"></span><button id="link" hidden>Link MCP</button><small id="storage"></small>
+<button id="animate" title="Animate from the displayed frame (A)"><i data-icon="motion"></i>Animate</button>
+<button id="load" title="Import PNG or project"><i data-icon="upload"></i><span>Import</span></button>
+<input type="file" hidden id="file" accept=".json,.png">
+<button id="export" class="accent"><i data-icon="download"></i>Export</button>
+</header>
+<main>
+<section class="workspace">
+<nav id="steps" aria-label="Creative stages"></nav>
+<div id="drawing">
+<div id="scene" data-bg="grid">
+<div class="viewbar">
+<div class="group">
+<button id="backdrop" title="Change backdrop (T)"><i data-icon="checker"></i></button>
+<button id="lines" title="Pixel grid (G)"><i data-icon="grid"></i></button>
+<button id="sil" title="Silhouette (S)"><i data-icon="sil"></i></button>
+<button id="compare" title="Compare revisions (W)"><i data-icon="compare"></i></button>
+</div>
+<div class="group">
+<button id="less" aria-label="Zoom out"><i data-icon="minus"></i></button><button class="zoom" id="fit" title="Fit to canvas (0)"></button><button id="more" aria-label="Zoom in"><i data-icon="plus"></i></button>
+</div>
+</div>
+<div class="toolbox group" id="tools"></div>
+<div id="surface"><div id="bounds">
+<canvas id="art"></canvas><canvas id="overlay" tabindex="0" aria-label="Sprite canvas. Press question mark for shortcuts."></canvas>
+</div></div>
+<div id="wipe" hidden><select id="previous" aria-label="Revision on left"></select><input type="range" id="slide" value="50" aria-label="Comparison split"><span>Current</span></div>
+<div id="nativeBox"><canvas id="native"></canvas><small>1×</small></div>
+<small id="coords"></small>
+<div id="ideas" hidden></div>
+</div>
+<div class="paletteBar"><i data-icon="palette"></i><div id="swatches"></div>
+<button id="addColor" title="Add color"><i data-icon="plus"></i></button>
+<label class="hex" title="Edit selected color"><span id="colorHex"></span><input id="color" type="color" aria-label="Edit selected color"></label>
+</div>
+<div id="conceptBar" hidden></div>
+<div class="timeline">
+<div class="row">
+<button id="prevFrame" title="Previous frame (← or ,)" aria-label="Previous frame"><i data-icon="prev"></i></button>
+<button id="play" title="Play or pause (Space)"></button>
+<button id="nextFrame" title="Next frame (→ or .)" aria-label="Next frame"><i data-icon="next"></i></button>
+<small id="duration"></small>
+<input id="scrub" type="range" min="1" step="1" value="1" aria-label="Scrub frames" title="Drag through frames · ← and → step · Home and End jump">
+<select id="speed" aria-label="Preview speed" title="Playback speed only"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+<button id="onion" title="Onion skin"><i data-icon="onion"></i></button>
+<label class="timing"><input type="number" id="ms" aria-label="Frame duration" min="10" max="65530" step="10"> ms</label>
+<button id="duplicate" title="Duplicate frame (Shift + F)"><i data-icon="copy"></i></button>
+<button id="remove" title="Remove frame (Shift + Delete)"><i data-icon="trash"></i></button>
+</div>
+<div id="frames" role="group" aria-label="Animation timeline"></div>
+</div>
+</div>
+</section>
+<aside>
+<div class="tabs" role="navigation" aria-label="Studio panels">
+<button data-tab="direction">Direction</button><button data-tab="layers">Layers</button><button data-tab="clips">Clips</button><button data-tab="history">History</button>
+</div>
+<div id="clipStatus" hidden>
+<strong id="clipTarget"></strong><small id="clipState"></small>
+<button id="saveClip" class="accent">Save clip</button>
+<button id="saveAsClip" title="Save as a new clip">Save as…</button>
+</div>
+<div id="panel"></div>
+<div id="composer">
+<div id="engineRow"><select id="engine" aria-label="Generation mode"><option value="local">Offline kit</option><option value="ai">Codex</option><option value="chat">Chat handoff</option></select><button id="shortcuts" class="plain" title="Commands and shortcuts (?)">Shortcuts <kbd>?</kbd></button><button id="help" class="plain" title="How generation works"><i data-icon="help"></i></button></div>
+<button id="selection" hidden title="Clear feedback area"></button>
+<form id="ask">
+<textarea rows="2" id="feedback" maxlength="1600" placeholder="Describe a change…" aria-label="Art direction"></textarea>
+<div class="row"><small id="hint"></small><span class="spacer"></span><button id="send" type="submit" class="accent" aria-label="Send feedback"><i data-icon="arrowup"></i></button></div>
+</form>
+<button id="next" class="primary"></button>
+</div>
+</aside>
+</main>
+<dialog id="modal"><div id="dialogBody"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>/*CODE*/</script>
+</body></html>
