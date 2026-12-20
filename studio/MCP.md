@@ -1,20 +1,20 @@
-# Using Astra with Claude Code and Codex
+# Using Raster with Claude Code and Codex
 
 ## Install for both clients on macOS
 
-Keep the extracted folder in a permanent location. Double-click **Install Astra MCP.command** in Finder. It checks the server, registers it in your user configuration for both clients, and verifies both entries. It leaves different existing entries named astra alone. Restart each client and ask it to open Astra Studio.
+Keep the extracted folder in a permanent location. Double-click **Install Raster MCP.command** in Finder. It checks the server, registers it in your user configuration for both clients, and verifies both entries. It leaves different existing entries named astra alone. Restart each client and ask it to open Raster Studio.
 
 ## Try one session on macOS
 
-Open **Astra with Claude.command** or **Astra with Codex.command** in the extracted folder. Each shortcut launches one terminal session with the same Astra MCP server configured. This leaves your usual client settings untouched. Sign in to the chosen CLI beforehand.
+Open **Raster with Claude.command** or **Raster with Codex.command** in the extracted folder. Each shortcut launches one terminal session with the same Raster MCP server configured. This leaves your usual client settings untouched. Sign in to the chosen CLI beforehand.
 
 Try this prompt in that terminal.
 
-> Open Astra Studio, show Wick, and stop on frame four. Let me pick the motion before changing anything.
+> Open Raster Studio, show Wick, and stop on frame four. Let me pick the motion before changing anything.
 
-The first Astra tool call starts a loopback server on port 8731 if needed, then opens a browser tab. Both clients can use the same tab. Check for **MCP linked** in the header. If the browser doesn't open, visit http://127.0.0.1:8731/ while the client is running. Keep the session that started the server open. For a server that outlives either client, start **Astra Studio.command** first.
+The first Raster tool call starts a loopback server on port 8731 if needed, then opens a browser tab. Both clients can use the same tab. Check for **MCP linked** in the header. If the browser doesn't open, visit http://127.0.0.1:8731/ while the client is running. Keep the session that started the server open. For a server that outlives either client, start **Raster Studio.command** first.
 
-**Chat handoff** lets the connected assistant take the next step. Choose it in the studio, submit a brief or a change, and leave the request open. Tell the assistant “Read and answer the pending Astra request.” The client can read the request and send the drawing directly. Standard MCP clients act when prompted. An idle terminal will not automatically start a new turn. You can also copy and paste JSON from the dialog.
+**Chat handoff** lets the connected assistant take the next step. Choose it in the studio, submit a brief or a change, and leave the request open. Tell the assistant “Read and answer the pending Raster request.” The client can read the request and send the drawing directly. Standard MCP clients act when prompted. An idle terminal will not automatically start a new turn. You can also copy and paste JSON from the dialog.
 
 **Codex** in the studio uses a separate local Codex CLI call. A connected Claude Code session can draw using its own tools and chat handoff without a Codex login. **Offline kit** uses the built-in drawing templates. An index.html opened directly from disk has no live connection.
 

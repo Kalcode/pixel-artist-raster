@@ -1,12 +1,12 @@
-# Astra Studio
+# Raster Studio
 
 **[Connect Claude Code or Codex](MCP.md)** · [Wick animation preview](../showcase/Wick-preview.gif) · [Tagged Aseprite file](../showcase/Wick.aseprite)
 
 ## Open the studio
 
-**For a connected chat**, open Astra with Claude.command or Astra with Codex.command and ask your assistant to open Astra Studio. The first tool call launches the page. See the [MCP guide](MCP.md) for setup across projects.
+**For a connected chat**, open Raster with Claude.command or Raster with Codex.command and ask your assistant to open Raster Studio. The first tool call launches the page. See the [MCP guide](MCP.md) for setup across projects.
 
-**Double-click Astra Studio.command on macOS** for the AI-enabled local app. Alternatively run `python3 studio/serve.py` from the project directory. The launcher serves the studio at http://127.0.0.1:8731/ and opens the default browser. Keep its terminal open. Stop with Control-C.
+**Double-click Raster Studio.command on macOS** for the AI-enabled local app. Alternatively run `python3 studio/serve.py` from the project directory. The launcher serves the studio at http://127.0.0.1:8731/ and opens the default browser. Keep its terminal open. Stop with Control-C.
 
 Use Python 3.10+ and a current signed-in Codex CLI on PATH. The launcher reads the included files directly. No npm install, build, or Aseprite setup is required to draw. Use `--port 8740` if the default port is taken and `--no-open` to launch without opening a browser.
 
@@ -100,7 +100,7 @@ Shift-drag with the pencil or eraser to preview a straight line. Release to appl
 
 Browser storage keeps the projects on this device. The top bar warns if storage fails. Export a project backup before clearing data or changing browser, file location, or port. Local files are only written through browser downloads. The studio does not change the workspace's original art archives.
 
-Import an Astra project backup, the skill's sprite.json, or a transparent PNG. Images can be up to 128 × 128 with up to 59 visible colors and binary alpha. Aseprite is export-only. Choose Sprite JSON to continue the current art with the portable skill. Frame timing uses 10 ms increments.
+Import a Raster project backup, the skill's sprite.json, or a transparent PNG. Images can be up to 128 × 128 with up to 59 visible colors and binary alpha. Aseprite is export-only. Choose Sprite JSON to continue the current art with the portable skill. Frame timing uses 10 ms increments.
 
 ## Development
 

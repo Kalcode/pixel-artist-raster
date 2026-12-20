@@ -1,4 +1,4 @@
-"""Astra Studio stdio MCP server. Start the web UI only on the first tool call."""
+"""Raster Studio stdio MCP server. Start the web UI only on the first tool call."""
 import argparse
 import http.client
 import json
@@ -57,7 +57,7 @@ def tool(name, description, args=None, required=()):
 TOOLS = [
     tool(
         "open",
-        "Open Astra Studio for collaborative pixel art or reconnect to the current tab. Optionally select an existing project by exact name and a one-based revision.",
+        "Open Raster Studio for collaborative pixel art or reconnect to the current tab. Optionally select an existing project by exact name and a one-based revision.",
         {"project": TEXT, "revision": INT},
     ),
     tool(

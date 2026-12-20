@@ -1,4 +1,4 @@
 interface:
-  display_name: "Astra"
+  display_name: "Raster"
   short_description: "Design and refine pixel art together"
   default_prompt: "Use $astra to help me design a game sprite."

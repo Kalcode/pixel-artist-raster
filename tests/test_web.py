@@ -41,7 +41,7 @@ class StudioWeb(unittest.TestCase):
             self.assertEqual(
                 serve.generate(
                     dict(
-                        prompt="You are Astra, a pixel artist. Draw a jade robot",
+                        prompt="You are Raster, a pixel artist. Draw a jade robot",
                         image=base64.b64encode(image).decode(),
                     )
                 ),

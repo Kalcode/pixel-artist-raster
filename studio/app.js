@@ -701,7 +701,7 @@ function panel() {
   const author = create("div", "author");
   author.append(
     create("span", "star", "✦"),
-    create("span", "", "Astra"),
+    create("span", "", "Raster"),
     create("small", "", version.motion ? motionNames[version.motion.phase] : steps[version.stage]),
   );
   area.append(author, create("p", "answer", version.note));
@@ -852,7 +852,7 @@ function handoff(p, stage, feedback, complete) {
       "p",
       "",
       boot.token && linkOn
-        ? "Ask Claude Code or Codex to read and answer the pending Astra request. You can also copy and paste the JSON manually."
+        ? "Ask Claude Code or Codex to read and answer the pending Raster request. You can also copy and paste the JSON manually."
         : "Send this request to your chat, then paste the JSON response here. Close to return to your current version.",
     ),
   );
@@ -1083,7 +1083,7 @@ function start() {
       if (provider.value === "ai" && !boot.token) {
         errorIn(
           d,
-          "For direct Codex generation start Astra Studio.command. Here you can use Chat handoff or the Offline kit.",
+          "For direct Codex generation start Raster Studio.command. Here you can use Chat handoff or the Offline kit.",
         );
         return;
       }
@@ -1134,7 +1134,7 @@ function exportsMenu() {
       ["Animated GIF", "Loop at native size", () => download(stem + ".gif", gifFile(art), "image/gif")],
       ["Sprite sheet", "One row, transparent PNG", () => png("-sheet.png", sheet(art))],
       ["Sheet metadata", "Frame positions and timing", () => json("-sheet.json", timings(art))],
-      ["Sprite JSON", "Continue with the Astra skill", () => json(".json", art)],
+      ["Sprite JSON", "Continue with the Raster skill", () => json(".json", art)],
     ]) {
       if (art.frames.length === 1 && ["Animated GIF", "Sprite sheet", "Sheet metadata"].includes(title))
         continue;
@@ -1143,7 +1143,7 @@ function exportsMenu() {
   }
   clipExports(d, stem, json, png);
   d.append(
-    rowButton("Project backup", "All revisions · Astra Studio JSON", null, () =>
+    rowButton("Project backup", "All revisions · Raster Studio JSON", null, () =>
       json("-project.json", { astra: 1, project }),
     ),
   );
@@ -1276,7 +1276,7 @@ $("animate").onclick = animateDialog;
 $("export").onclick = exportsMenu;
 $("engine").onchange = (e) => chooseMode(e.target.value);
 $("help").onclick = () => {
-  const d = dialog("Drawing with Astra");
+  const d = dialog("Drawing with Raster");
   for (const [name, desc] of [
     [
       "Offline kit",

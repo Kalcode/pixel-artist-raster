@@ -8,15 +8,15 @@ def package():
     (ROOT / "index.html").write_text(page())
     folder = ROOT / "dist"
     folder.mkdir(exist_ok=True)
-    path = folder / "astra-studio.zip"
+    path = folder / "raster-studio.zip"
     with ZipFile(path, "w", ZIP_DEFLATED) as archive:
         for name in (
             "index.html",
             "LICENSE",
-            "Astra Studio.command",
-            "Install Astra MCP.command",
-            "Astra with Claude.command",
-            "Astra with Codex.command",
+            "Raster Studio.command",
+            "Install Raster MCP.command",
+            "Raster with Claude.command",
+            "Raster with Codex.command",
             "CLAUDE.md",
             "studio",
             "skills/astra",
@@ -33,14 +33,14 @@ def package():
                     and not f.name.startswith(".")
                     and "__pycache__" not in f.parts
                 ):
-                    archive.write(f, Path("Astra Studio") / f.relative_to(ROOT))
+                    archive.write(f, Path("Raster Studio") / f.relative_to(ROOT))
         start = (
             (ROOT / "studio/README.md")
             .read_text()
             .replace("](MCP.md)", "](studio/MCP.md)")
             .replace("](../showcase/", "](showcase/")
         )
-        archive.writestr("Astra Studio/README.md", start)
+        archive.writestr("Raster Studio/README.md", start)
     with ZipFile(path) as archive:
         assert archive.testzip() is None
     print(path)

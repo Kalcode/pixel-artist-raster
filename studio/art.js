@@ -9,7 +9,7 @@ function validate(art) {
   const [w, h] = art.size;
   check(
     art.version === 1 && [w, h].every((n) => Number.isInteger(n) && n > 0 && n <= 128),
-    "Choose an Astra sprite up to 128 × 128.",
+    "Choose a Raster sprite up to 128 × 128.",
   );
   check(
     art.anchor.length === 2 &&

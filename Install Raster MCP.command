@@ -8,15 +8,15 @@ if [[ ! -f "$server" || ! -x "$python_path" ]]; then
   echo "Keep this installer beside the studio folder and install Python 3."
   exit 1
 fi
-echo "Checking Astra Studio in $PWD"
+echo "Checking Raster Studio in $PWD"
 "$python_path" - "$server" <<'PY' || exit 1
 import json, subprocess, sys
 request = json.dumps({"jsonrpc":"2.0","id":1,"method":"tools/list"})
 reply = subprocess.check_output([sys.executable,sys.argv[1],"--no-open"],input=request+"\n",text=True,timeout=15)
 tools = json.loads(reply)["result"]["tools"]
 if not any(tool["name"]=="astra_open" for tool in tools):
-    raise SystemExit("Astra did not report its launch tool.")
-print("Astra is ready with", len(tools), "tools.")
+    raise SystemExit("Raster did not report its launch tool.")
+print("Raster is ready with", len(tools), "tools.")
 PY
 install_astra_client() {
   local client="$1" existing
@@ -46,6 +46,6 @@ install_astra_client claude || failed=1
 if ((failed)); then
   echo "One or more registrations failed. See the messages above."
 else
-  echo 'Restart Codex and Claude Code, then ask "Open Astra Studio."'
+  echo 'Restart Codex and Claude Code, then ask "Open Raster Studio."'
 fi
 exit "$failed"

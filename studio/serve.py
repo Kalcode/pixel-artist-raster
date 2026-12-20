@@ -1,4 +1,4 @@
-"""Serve Astra on loopback. Codex receives only a drawing brief and optional proof."""
+"""Serve Raster on loopback. Codex receives only a drawing brief and optional proof."""
 import argparse
 import base64
 import json
@@ -49,7 +49,7 @@ def generate(payload):
     prompt = payload.get("prompt", "")
     if (
         not isinstance(prompt, str)
-        or not prompt.startswith("You are Astra, a pixel artist.")
+        or not prompt.startswith("You are Raster, a pixel artist.")
         or len(prompt) > 180000
     ):
         raise ValueError("Expected a studio prompt.")
@@ -226,7 +226,7 @@ if __name__ == "__main__":
         )
     with httpd:
         url = "http://" + httpd.host + "/"
-        print("Astra is running at", url, " • Ctrl+C to stop", flush=True)
+        print("Raster is running at", url, " • Ctrl+C to stop", flush=True)
         if not args.no_open:
             webbrowser.open(url)
         try:

@@ -1,4 +1,4 @@
-"""Revision store, renderer and review tools for Astra."""
+"""Revision store, renderer and review tools for Raster."""
 import argparse
 import json
 from pathlib import Path

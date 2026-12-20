@@ -1,4 +1,4 @@
-"""Launch one client session with Astra available, without editing shared config."""
+"""Launch one client session with Raster available, without editing shared config."""
 import argparse
 import json
 import os

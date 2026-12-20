@@ -1,4 +1,4 @@
-"""Bundle a self-contained local review page for one or more Astra projects."""
+"""Bundle a self-contained local review page for one or more Raster projects."""
 import json
 import argparse
 from pathlib import Path

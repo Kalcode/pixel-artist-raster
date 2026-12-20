@@ -234,7 +234,7 @@ def export(s, out):
     out.mkdir(parents=True, exist_ok=True)
     w, h = s["size"]
     pal = s["palette"]
-    swatches = ["GIMP Palette", "Name: Astra", "Columns: 8", "#"]
+    swatches = ["GIMP Palette", "Name: Raster", "Columns: 8", "#"]
     for k, c in enumerate(pal, 1):
         r, g, b = bytes.fromhex(c)
         swatches.append(f"{r:3} {g:3} {b:3}  {KEYS[k]} #{c}")

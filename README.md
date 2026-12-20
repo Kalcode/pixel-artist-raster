@@ -1,10 +1,10 @@
-# Astra Studio
+# Raster Studio
 
 Draw pixel art with an AI collaborator, then take the pencil yourself. Choose a silhouette, refine individual pixels, animate a pose, and export editable layers to Aseprite.
 
 ![Wick, a tiny lighthouse keeper with claws, on the breakwater at dusk](showcase/harbor.gif)
 
-**[Studio ZIP](dist/astra-studio.zip)** · [Art pack](dist/astra-art.zip) · [Portable skill](dist/astra-skill.zip) · [Codex & Claude Code setup](studio/MCP.md) · [MIT](LICENSE)
+**[Studio ZIP](dist/raster-studio.zip)** · [Art pack](dist/astra-art.zip) · [Portable skill](dist/raster-skill.zip) · [Codex & Claude Code setup](studio/MCP.md) · [MIT](LICENSE)
 
 ## Start with a finished sprite
 
@@ -72,9 +72,9 @@ Press **?** anywhere outside a text field to search commands. The [Studio guide]
 
 ## Work with an assistant
 
-> Open Astra Studio. Design a 32 × 32 ferryman for Wick’s harbor. He carries a kettle instead of a lantern. Show me three silhouettes, recommend one, and wait for my choice.
+> Open Raster Studio. Design a 32 × 32 ferryman for Wick’s harbor. He carries a kettle instead of a lantern. Show me three silhouettes, recommend one, and wait for my choice.
 
-**Codex or Claude Code over MCP.** On macOS, open **Astra with Codex.command** or **Astra with Claude.command** in the extracted folder. Ask the assistant to open the studio. The first tool call opens a local browser tab. Follow the [MCP guide](studio/MCP.md) for persistent installation, other platforms and chat handoff.
+**Codex or Claude Code over MCP.** On macOS, open **Raster with Codex.command** or **Raster with Claude.command** in the extracted folder. Ask the assistant to open the studio. The first tool call opens a local browser tab. Follow the [MCP guide](studio/MCP.md) for persistent installation, other platforms and chat handoff.
 
 **Codex from the editor.** With Python 3.10+ and a signed-in Codex CLI, run the following from the extracted folder.
 
